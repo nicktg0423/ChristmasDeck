@@ -1,0 +1,17 @@
+{
+    "id": "ChristmasDeck",
+    "name": "ChristmasDeck",
+    "display_name": "Christmas Deck",
+    "author": [
+        "NickTG"
+    ],
+    "description": "A Christmas deck for Balatro. Beat a blind with one huge hand and you get a Present. Bigger hands, bigger Presents.",
+    "prefix": "ntgxm",
+    "main_file": "ChristmasDeck.lua",
+    "priority": 0,
+    "badge_colour": "D8343C",
+    "version": "0.1.19",
+    "dependencies": [
+        "Steamodded (>=1.0.0~BETA-1620a)"
+    ]
+}
