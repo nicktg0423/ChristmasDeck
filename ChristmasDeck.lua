@@ -127,16 +127,29 @@ SMODS.Back {
     end,
 }
 
+local function plain(n)
+    if type(n) == 'number' or n == nil then return n end
+    if type(to_number) == 'function' then n = to_number(n) end
+    if type(n) ~= 'number' then return math.huge end
+    return n
+end
+
+function XM.ratio(amt, req)
+    local a, q = plain(amt), plain(req)
+    if not a or not q or q <= 0 then return nil end
+    local r = a / q
+    if (a == math.huge or q == math.huge) and (type(amt) ~= 'number' or type(req) ~= 'number') then
+        r = plain(amt / req)
+    end
+    if r ~= r then r = math.huge end
+    return r
+end
+
 local high_score_ref = check_and_set_high_score
 function check_and_set_high_score(score, amt)
     if score == 'hand' and XM.on_deck() and G.GAME.ntgxm_best and G.GAME.blind then
-        local req = G.GAME.blind.chips
-        local a = tonumber(amt)
-        if a and req and req > 0 then
-            local r = a / req
-            if r ~= r then r = math.huge end
-            if r > G.GAME.ntgxm_best then G.GAME.ntgxm_best = r end
-        end
+        local r = XM.ratio(amt, G.GAME.blind.chips)
+        if r and r > G.GAME.ntgxm_best then G.GAME.ntgxm_best = r end
     end
     return high_score_ref(score, amt)
 end
