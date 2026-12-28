@@ -10,7 +10,7 @@
     "main_file": "ChristmasDeck.lua",
     "priority": 0,
     "badge_colour": "D8343C",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "dependencies": [
         "Steamodded (>=1.0.0~BETA-1620a)"
     ]
